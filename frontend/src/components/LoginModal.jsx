@@ -117,7 +117,7 @@ export function LoginModal({ onClose, onSuccess, initialMode = 'login', isPage =
       )}
 
       {isPage && (
-        <section className="auth-page-promo" aria-label={t('Mirë se vini në Foodora')}>
+        <section className="auth-page-promo" aria-label={t('Mirë se vini në Abe Foods')}>
           <span>{t('USHQIM I MIRË, PA PRITJE TË GJATA')}</span>
           <h1>{t('Shijo më shumë.')}<br /><strong>{t('Prit më pak.')}</strong></h1>
           <p>{t('Kyçu ose krijo llogarinë tënde për të porositur nga restorantet e preferuara dhe për të ndjekur porositë.')}</p>
@@ -135,7 +135,7 @@ export function LoginModal({ onClose, onSuccess, initialMode = 'login', isPage =
         <div className="foodora-auth-header">
           {!isPage && <FoodoraLogo className="login-logo" />}
           <h2 id="login-title">
-            {t(verifying ? 'Verifikoni kodin e email-it' : resetting ? 'Vendos fjalëkalim të ri' : forgetting ? 'Rivendos fjalëkalimin' : registering ? 'Krijo llogari të re' : 'Mirë se vini në Foodora')}
+            {t(verifying ? 'Verifikoni kodin e email-it' : resetting ? 'Vendos fjalëkalim të ri' : forgetting ? 'Rivendos fjalëkalimin' : registering ? 'Krijo llogari të re' : 'Mirë se vini në Abe Foods')}
           </h2>
           <p className="login-intro">
             {verifying
@@ -322,7 +322,7 @@ export function LoginModal({ onClose, onSuccess, initialMode = 'login', isPage =
               type="button"
               onClick={() => { setError(''); setSuccessMsg(''); setMode(registering ? 'login' : 'register') }}
             >
-              {t(registering ? 'Keni llogari? Kyçuni këtu' : 'I ri në Foodora? Regjistrohuni falas')}
+              {t(registering ? 'Keni llogari? Kyçuni këtu' : 'I ri në Abe Foods? Regjistrohuni falas')}
             </button>
           )}
           {registering && (
