@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand-column">
-          <a href="#home" className="brand-link" aria-label={`Foodora ${t('Ballina')}`}>
+          <a href="#home" className="brand-link" aria-label={`Abe Foods ${t('Ballina')}`}>
             <FoodoraLogo />
           </a>
           <p>
@@ -28,7 +28,7 @@ export function Footer() {
           <span>{t('Prishtinë, Kosovë')}</span>
         </div>
         <div className="footer-newsletter">
-          <h3>{t('Foodora Kosovë')}</h3>
+          <h3>{t('Abe Foods Kosovë')}</h3>
           <p>{t('Platformë për porositjen dhe marrjen e ushqimit në restorante lokale.')}</p>
           <a href="#restaurants">
             {t('Porosit tani')} <span aria-hidden="true">→</span>
@@ -36,7 +36,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Foodora. {t('Të gjitha të drejtat të rezervuara.')}</span>
+        <span>© 2026 Abe Foods. {t('Të gjitha të drejtat të rezervuara.')}</span>
         <span>{t('Ushqimi Yt. Koha Jote. Marrje në Restorant.')}</span>
       </div>
     </footer>
