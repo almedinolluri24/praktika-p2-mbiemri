@@ -349,7 +349,7 @@ export function OrdersPanel({ user, onClose, onProfileUpdated, onReorder, reorde
                         <CheckCircleIcon size={18} />
                         <div>
                           <strong>{t('Porosia u përfundua me sukses')}</strong>
-                          <p>{t('Faleminderit që porositët në Foodora. Ju bëftë mirë!')}</p>
+                          <p>{t('Faleminderit që porositët në Abe Foods. Ju bëftë mirë!')}</p>
                         </div>
                       </div>
                     ) : isTerminal ? (
