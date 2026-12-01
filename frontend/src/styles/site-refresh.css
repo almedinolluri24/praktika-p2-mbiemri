@@ -463,6 +463,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .app-shell .drawer-total strong { font-size: 20px; }
 .app-shell .checkout-placeholder { min-height: 52px; justify-content: center; gap: 10px; margin-top: 16px; border-radius: 12px; background: #0783a5; font-size: 14px; box-shadow: 0 5px 14px rgba(7, 131, 165, .2); }
 .app-shell .checkout-placeholder:hover { background: #066d89; }
+.app-shell .cart-confirmation {
+  min-height: 0;
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding: 32px 26px 24px;
+}
+.app-shell .cart-confirmation .confirmation-action {
+  width: 100%;
+  min-height: 52px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 12px;
+  background: #0783a5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(7, 131, 165, .2);
+}
+.app-shell .cart-confirmation .confirmation-action:hover { background: #066d89; }
+.app-shell .cart-confirmation .pickup-token { margin: 16px 0 20px; }
 .app-shell .demo-note { color: #7b8790 !important; font-size: 10px; line-height: 1.45; }
 .app-shell.dark-theme .cart-drawer,
 .app-shell.dark-theme .drawer-summary { background: #1d2226; }
@@ -477,14 +497,71 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .app-shell.dark-theme .schedule-switch button { border-color: #3b454b; background: #1d2226; color: #e8eef0; }
 .app-shell.dark-theme .schedule-switch button.selected { border-color: #28a1c2; background: #173541; color: #a9e8f5; }
 @media (max-width: 760px) {
-  .app-shell .cart-drawer { width: 100%; height: min(92vh, 900px); margin-top: auto; border-radius: 22px 22px 0 0; }
+  .app-shell .drawer-backdrop { inset-block-start: 68px; }
+  .app-shell .cart-drawer {
+    width: 100%;
+    height: calc(100dvh - 68px);
+    max-height: 900px;
+    margin-top: auto;
+    border-radius: 22px 22px 0 0;
+  }
   .app-shell .drawer-header { padding: 18px 20px 15px; }
   .app-shell .cart-items { padding-inline: 20px; }
   .app-shell .drawer-summary { max-height: 58%; padding: 14px 20px calc(18px + env(safe-area-inset-bottom)); }
+  .app-shell .cart-confirmation {
+    padding: 20px 20px calc(16px + env(safe-area-inset-bottom));
+  }
+  .app-shell .cart-confirmation .confirmation-check {
+    width: 44px;
+    height: 44px;
+  }
+  .app-shell .cart-confirmation h3 {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+  .app-shell .cart-confirmation .pickup-token {
+    max-width: 360px;
+    margin: 12px 0 16px;
+    padding: 12px;
+  }
+  .app-shell .pickup-qr {
+    width: min(176px, 44vw);
+    height: min(176px, 44vw);
+  }
+  .app-shell .cart-confirmation .confirmation-action {
+    position: sticky;
+    bottom: 0;
+  }
 }
 
-@media (max-width: 760px) {
-  .app-shell .drawer-backdrop { inset-block-start: 68px; }
+@media (max-width: 420px) {
+  .app-shell .drawer-backdrop { inset-block-start: 64px; }
+  .app-shell .cart-drawer { height: calc(100dvh - 64px); border-radius: 18px 18px 0 0; }
+  .app-shell .drawer-header { padding: 14px 16px 12px; }
+  .app-shell .drawer-header h2 { font-size: 21px; }
+  .app-shell .drawer-header h2 span { font-size: 12px; }
+  .app-shell .drawer-header-actions { gap: 5px; }
+  .app-shell .drawer-close { width: 34px; height: 34px; }
+  .app-shell .cart-items { padding-inline: 16px; }
+  .app-shell .cart-item { gap: 9px; }
+  .app-shell .cart-item>img { width: 58px; height: 58px; }
+  .app-shell .cart-item-details { min-width: 0; }
+  .app-shell .cart-item-details strong { font-size: 12px; }
+  .app-shell .cart-item-details small { font-size: 10px; }
+  .app-shell .quantity-control { gap: 5px; padding: 3px; }
+  .app-shell .quantity-control button { width: 27px; height: 27px; }
+  .app-shell .drawer-summary { max-height: 62%; padding-inline: 16px; }
+  .app-shell .pickup-schedule { margin: 12px 0; padding: 10px; }
+  .app-shell .schedule-switch { grid-template-columns: 1fr; }
+  .app-shell .schedule-switch button { min-height: 38px; }
+  .app-shell .cart-confirmation { padding-inline: 16px; }
+  .app-shell .cart-confirmation>p { margin: 4px 0 0; font-size: 11px; }
+  .app-shell .pickup-token strong { font-size: 12px; }
+  .app-shell .pickup-token span { font-size: 9px; line-height: 1.4; }
+  .app-shell .cart-confirmation .confirmation-action {
+    min-height: 48px;
+    margin-top: 8px;
+  }
 }
 .login-dialog form>input, .customer-profile-form input, .admin-staff select { border-color: #dededb; border-radius: 10px; }
 .login-dialog form>input:focus { border-color: var(--foodora-orange); box-shadow: 0 0 0 3px rgba(249,115,22,.15); }
