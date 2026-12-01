@@ -126,8 +126,9 @@
 .portal-refresh-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
+  justify-content: center;
+  width: 38px;
+  padding: 0;
   border-radius: 999px;
   border: 1.5px solid var(--portal-border);
   background: var(--portal-surface);
@@ -1357,8 +1358,7 @@
   .portal-section-heading { align-items: flex-start; }
   .portal-section-heading h3 { font-size: 16px; }
   .manager-tools { padding: 16px; }
-  .portal-refresh-btn span { display: none; }
-  .portal-refresh-btn { padding: 0 12px; }
+  .portal-refresh-btn { padding: 0; }
 }
 
 /* Administrator dark theme: consistent surfaces and readable controls throughout the workspace. */
