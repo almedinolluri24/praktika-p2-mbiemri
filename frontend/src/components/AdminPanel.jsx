@@ -289,9 +289,14 @@ export function AdminPanel({ user, theme, onToggleTheme, onLogout, onClose }) {
 
         <div className="portal-actions-block">
           <LanguageToggle />
-          <button className="portal-refresh-btn" onClick={loadRestaurants} disabled={loading} title={t('Rifresko të dhënat')}>
+          <button
+            className="portal-refresh-btn"
+            onClick={loadRestaurants}
+            disabled={loading}
+            title={t(loading ? 'Po ngarkohet…' : 'Rifresko të dhënat')}
+            aria-label={t(loading ? 'Po ngarkohet…' : 'Rifresko')}
+          >
             <RefreshCwIcon size={14} />
-            <span>{t(loading ? 'Po ngarkohet…' : 'Rifresko')}</span>
           </button>
 
           {onToggleTheme && (
