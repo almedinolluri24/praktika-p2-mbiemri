@@ -44,16 +44,6 @@ function LogoutIcon() {
   )
 }
 
-function OrdersIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <path d="M16 10a4 4 0 0 1-8 0" />
-    </svg>
-  )
-}
-
 function DashboardIcon() {
   return (
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -86,7 +76,7 @@ export function Navbar({
   return (
     <header className="site-header">
       <div className="nav-wrap">
-        <a href="#home" className="brand-link" onClick={closeMenu} aria-label={`Foodora ${t('Ballina')}`}>
+        <a href="#home" className="brand-link" onClick={closeMenu} aria-label={`Abe Foods ${t('Ballina')}`}>
           <FoodoraLogo />
         </a>
 
@@ -147,7 +137,6 @@ export function Navbar({
 
               {user.role === 'customer' && (
                 <button className="login-button orders-nav-btn dashboard-nav-btn" onClick={() => { closeMenu(); onOpenOrders() }}>
-                  <OrdersIcon />
                   <span>{t('Porositë e mia')}</span>
                 </button>
               )}
