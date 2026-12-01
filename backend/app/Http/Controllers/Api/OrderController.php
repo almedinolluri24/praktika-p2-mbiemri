@@ -246,7 +246,7 @@ class OrderController extends Controller
         if ($order instanceof JsonResponse) return $order;
 
         $customer->notify(new OrderStatusNotification($order));
-        OrderUpdated::dispatch($order);
+        $this->broadcastOrderUpdate($order);
         return response()->json($this->orderPayload($order, $pickupCode), 201);
     }
 
@@ -321,7 +321,7 @@ class OrderController extends Controller
             return $locked->load(['branch.restaurant', 'items.options', 'statusHistory', 'etaHistory']);
         });
         $updated->customer->notify(new OrderStatusNotification($updated));
-        OrderUpdated::dispatch($updated);
+        $this->broadcastOrderUpdate($updated);
         return response()->json($updated);
     }
 
@@ -344,7 +344,7 @@ class OrderController extends Controller
             return $locked->load(['branch.restaurant', 'items.options', 'etaHistory']);
         });
         $updated->customer->notify(new OrderStatusNotification($updated));
-        OrderUpdated::dispatch($updated);
+        $this->broadcastOrderUpdate($updated);
         return response()->json($updated);
     }
 
@@ -364,7 +364,7 @@ class OrderController extends Controller
             }
             return $locked->load(['branch.restaurant', 'items.options']);
         });
-        OrderUpdated::dispatch($updated);
+        $this->broadcastOrderUpdate($updated);
         return response()->json($updated);
     }
 
@@ -383,7 +383,7 @@ class OrderController extends Controller
             }
             return $locked->load(['branch.restaurant', 'items.options']);
         });
-        OrderUpdated::dispatch($updated);
+        $this->broadcastOrderUpdate($updated);
         return response()->json($updated);
     }
 
@@ -413,7 +413,7 @@ class OrderController extends Controller
             AuditLog::create(['actor_id' => $actor->id, 'event' => 'order.payment_recorded', 'subject_type' => 'order', 'subject_id' => $locked->id, 'metadata' => ['method' => 'cash_at_pickup', 'amount' => $locked->total], 'ip_address' => $request->ip(), 'created_at' => now()]);
             return $locked->load(['branch.restaurant', 'items.options', 'payment']);
         });
-        OrderUpdated::dispatch($updated);
+        $this->broadcastOrderUpdate($updated);
         return response()->json($updated);
     }
 
@@ -437,8 +437,17 @@ class OrderController extends Controller
             return $locked->load(['branch.restaurant', 'items.options', 'statusHistory']);
         });
         $updated->customer->notify(new OrderStatusNotification($updated));
-        OrderUpdated::dispatch($updated);
+        $this->broadcastOrderUpdate($updated);
         return response()->json($updated);
+    }
+
+    private function broadcastOrderUpdate(Order $order): void
+    {
+        try {
+            OrderUpdated::dispatch($order);
+        } catch (\Throwable $error) {
+            report($error);
+        }
     }
 
     private function reserveSlot(Branch $branch, CarbonImmutable $requested, bool $requireOpenNow): array
