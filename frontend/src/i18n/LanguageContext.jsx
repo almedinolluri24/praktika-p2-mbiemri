@@ -74,10 +74,10 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = language
     document.title = language === 'en'
-      ? 'Foodora — Your Food. Your Time.'
+      ? 'Abe Foods — Your Food. Your Time.'
       : language === 'de'
-        ? 'Foodora — Dein Essen. Deine Zeit.'
-        : 'Foodora — Ushqimi Yt. Koha Jote.'
+        ? 'Abe Foods — Dein Essen. Deine Zeit.'
+        : 'Abe Foods — Ushqimi Yt. Koha Jote.'
   }, [language])
 
   const changeLanguage = useCallback((next) => {
