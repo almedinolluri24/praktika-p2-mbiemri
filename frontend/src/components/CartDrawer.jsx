@@ -81,8 +81,10 @@ export function CartDrawer({
           <div>
             <span className="section-kicker">{t('POROSIA JUAJ ME MARRJE')}</span>
             <h2 id="cart-title">
-              {t(confirmation ? 'Porosia u krye me sukses' : 'Shporta juaj')}{' '}
-              <span>({totalCount} {t(totalCount === 1 ? 'artikull' : 'artikuj')})</span>
+              {t(confirmation ? 'Porosia u krye me sukses' : 'Shporta juaj')}
+              {!confirmation && (
+                <span> ({totalCount} {t(totalCount === 1 ? 'artikull' : 'artikuj')})</span>
+              )}
             </h2>
           </div>
           <div className="drawer-header-actions">
@@ -104,7 +106,7 @@ export function CartDrawer({
               <strong>{confirmation.pickup_token}</strong>
               <span>{t('Paraqisni këtë kod ose QR te stafi i restorantit për ta marrë porosinë tuaj.')}</span>
             </div>
-            <button className="checkout-placeholder" onClick={onClose}>
+            <button type="button" className="confirmation-action" onClick={onClose}>
               {t('Përfundo dhe Kthehu te Ballina')}
             </button>
           </div>
