@@ -153,9 +153,14 @@ export function RoleDashboard({ user, theme, onToggleTheme, onLogout, onClose })
         <div className="portal-actions-block">
           <LanguageToggle />
           {(!manager || activeTab === 'orders') && (
-            <button className="portal-refresh-btn" onClick={refresh} disabled={loading} title={t('Rifresko të dhënat')}>
+            <button
+              className="portal-refresh-btn"
+              onClick={refresh}
+              disabled={loading}
+              title={t(loading ? 'Po ngarkohet…' : 'Rifresko të dhënat')}
+              aria-label={t(loading ? 'Po ngarkohet…' : 'Rifresko')}
+            >
               <RefreshCwIcon size={14} />
-              <span>{t(loading ? 'Po ngarkohet…' : 'Rifresko')}</span>
             </button>
           )}
 
