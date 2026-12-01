@@ -363,6 +363,16 @@ function App() {
     document.querySelector('#restaurants')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  function closeCart() {
+    setCartOpen(false)
+    if (confirmation) {
+      setCart({})
+      setConfirmation(null)
+    }
+    setPriceReview(null)
+    setCheckoutError('')
+  }
+
   async function submitOrder(pickup = pendingPickup, expectedTotal = cartTotal) {
     if (!user) {
       setCartOpen(false)
@@ -655,7 +665,7 @@ function App() {
         open={cartOpen}
         items={cartItems}
         total={cartTotal}
-        onClose={() => setCartOpen(false)}
+        onClose={closeCart}
         onUpdateQuantity={updateQuantity}
         onCheckout={submitOrder}
         checkingOut={checkoutBusy}
